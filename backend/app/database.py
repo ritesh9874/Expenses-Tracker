@@ -33,6 +33,9 @@ def _resolve_database_url() -> str:
             f"@{db_host}:{db_port}/{quote(db_name, safe='')}"
         )
 
+    if os.getenv("VERCEL"):
+        return "sqlite:////tmp/expenses.db"
+
     return f"sqlite:///{DEFAULT_DB_PATH.as_posix()}"
 
 

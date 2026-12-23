@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 from collections.abc import Generator
+import os
 from pathlib import Path
+
+os.environ.setdefault("DATABASE_URL", "sqlite:///:memory:")
 
 import pytest
 from fastapi.testclient import TestClient

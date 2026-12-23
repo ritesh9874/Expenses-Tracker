@@ -10,7 +10,15 @@ class ApiConfig {
     if (defined.isNotEmpty) {
       return defined;
     }
-    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+    if (kIsWeb) {
+      final host = Uri.base.host;
+      if (host.isNotEmpty && host != 'localhost' && host != '127.0.0.1') {
+        // When hosted online (e.g. Vercel), call the same-origin /api routes.
+        return Uri.base.origin;
+      }
+      return 'http://127.0.0.1:8000';
+    }
+    if (defaultTargetPlatform == TargetPlatform.android) {
       // Android emulator maps 10.0.2.2 to the host machine's localhost.
       return 'http://10.0.2.2:8000';
     }
